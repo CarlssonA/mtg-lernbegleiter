@@ -45,13 +45,12 @@ button, label { cursor: pointer; user-select: none; -webkit-user-select: none; }
 .notice { padding: 48px 24px; text-align: center; }
 
 /* Grundaufbau: füllt den Bildschirm, gescrollt wird nur innerhalb der Spalten. */
-.navigator {
+.navigator, .glossar {
   height: 100vh; height: 100dvh;
   display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 12px;
   padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right))
            max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
-.glossar { padding: env(safe-area-inset-top) 16px 0; }
 
 .header { height: 64px; display: flex; align-items: center; gap: 14px; }
 .turn { font: 700 24px/1 var(--font-head); }
@@ -142,10 +141,51 @@ input:checked + .box .icon { visibility: visible; }
 .back:disabled { opacity: .45; cursor: default; }
 .next { background: var(--accent); color: var(--on-accent); font-size: 20px; }
 
+/* Verlinkte Fachbegriffe im Fließtext */
+.term {
+  color: inherit; padding: 6px 0;
+  text-decoration: underline dotted 2px; text-underline-offset: 4px; text-decoration-color: var(--accent);
+}
+
+/* Glossar */
+.glossar { grid-template-rows: auto auto minmax(0, 1fr); }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; }
+.search {
+  flex: 0 0 400px; height: 48px; padding: 0 16px; appearance: none; -webkit-appearance: none;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px;
+}
+.search::placeholder { color: var(--muted); opacity: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip {
+  min-height: 44px; padding: 0 18px; border-radius: 99px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.glossar-columns { min-height: 0; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 12px; }
+.term-list { padding: 12px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.term-row {
+  min-height: 52px; padding: 6px 14px; display: grid; align-content: center; line-height: 1.3;
+  border-radius: 14px; color: var(--text); text-decoration: none;
+}
+.term-row span { font-size: 14px; color: var(--muted); }
+.term-row[aria-current] { background: var(--accent); color: var(--on-accent); }
+.term-row[aria-current] span { color: inherit; }
+.term-row:focus-visible { outline-offset: -3px; }
+.empty { padding: 24px 12px; text-align: center; color: var(--muted); }
+.names { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.names > div { min-width: 0; padding: 14px 16px; background: var(--surface-2); border-radius: 16px; }
+.name { margin-top: 4px; font: 700 26px/1.2 var(--font-head); overflow-wrap: anywhere; hyphens: auto; }
+.also { margin-top: 10px; }
+.hint { margin-top: 20px; padding: 14px 16px; display: flex; gap: 10px; border: 1px solid var(--line); border-radius: 16px; }
+.hint .icon { margin-top: 1px; color: var(--accent); }
+.step-link { margin-top: 20px; align-self: flex-start; }
+
 /* Hochformat: eine Spalte, Checkliste unter der Step-Karte. */
 @media (max-width: 999px) {
   .columns { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
   .columns > * { flex: none; overflow: visible; }
   .steps { display: none; }
   .card .tip { margin-top: 24px; }
+  .glossar-columns { grid-template-columns: 300px minmax(0, 1fr); }
+  .names { grid-template-columns: 1fr; }
 }

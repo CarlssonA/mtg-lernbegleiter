@@ -6,8 +6,11 @@ Primär Querformat (Referenz 1180×820), Start vom Homescreen, Hosting auf GitHu
 ## Entscheidungen
 - **Stack:** Plain HTML, CSS, JavaScript (ES-Module). Kein Framework, kein Build-Schritt.
 - **Theme:** ein einziges Theme in mittlerer Helligkeit (Schiefergrau, helle Schrift, oranger Akzent). Kein Umschalter.
-- **Keyword-Namen:** mit deutschen Kartentexten (Scryfall) abgeglichen. 14 von 15 stimmen, auch Ward = „Abwehr“.
-  Offen: Flying steht auf Karten als „Fliegend“, in unseren Daten als „Flugfähigkeit“.
+- **Begriffe zweisprachig:** Englischer und deutscher Name gehören zu einem gemeinsamen Glossar-Eintrag, erklärt auf Deutsch.
+  In `data/keywords.json`: `aliases` = weitere Namen (sichtbar als „Auch: …“), `forms` = gebeugte Formen (nur für Suche und Links).
+  Jede Wortform darf nur zu einem Eintrag gehören. Alle Texte laufen durch `js/terms.js`, das die Begriffe verlinkt.
+- **Deutsche Namen:** Maßgeblich ist die Schreibweise auf deutschen Karten (Scryfall). Deshalb „Fliegend“ (auch: Flugfähigkeit)
+  und „Einsatzverzögerung“ (auch: Einsatzschwäche).
 
 ## Lokal testen
 `python` ist auf diesem PC nur der Microsoft-Store-Platzhalter. Stattdessen im Projektordner:
@@ -37,7 +40,7 @@ Dann http://localhost:8000 öffnen. Direkt per Doppelklick geht es nicht (ES-Mod
    „Was passiert?“, „Was darfst du?“, optionaler Tipp. Weiter/Zurück, Sprung über die Liste.
    Letzter Step: „Zug beenden“. Header „Nächster Zug“: Zug +1, zurück auf Untap, Checkliste leeren. Merksatz-Box.
 2. **Checkliste pro Zug:** Items des aktuellen Steps bekommen „Jetzt“. Übersteht Reload, wird bei neuem Zug geleert.
-3. **Glossar (`#/glossar`):** Suche über EN und DE (case-insensitive), Filter Alle / Kampf / Schutz / Timing.
+3. **Glossar (`#/glossar`):** Suche über EN und DE (case-insensitive), Filter Alle / Grundlagen / Kampf / Schutz / Timing.
    Liste links (400 px), Detail rechts mit EN, DE, Tag, Erklärung, „Gut zu wissen“ und
    „Wichtig in: <Step>“ als Link in den Navigator. Keywords in Navigator-Texten verlinken ins Glossar.
 
@@ -52,7 +55,8 @@ Nicht in v1: Modus „Zug des Gegners“, mehr Keywords, Lebenspunkte-Zähler.
 
 ## Stand
 - [x] Session 1: Grundgerüst, JSON, Navigator, Checkliste, localStorage, Theme
-- [ ] Session 2: Glossar (bisher nur Platzhalter), PWA (Manifest mit Icons 192/512, apple-touch-icon 180,
+- [x] Session 2a: Glossar mit Keywords und Grundbegriffen, Begriffe in allen Texten verlinkt
+- [ ] Session 2b: PWA (Manifest mit Icons 192/512, apple-touch-icon 180,
       Service Worker für App-Shell + JSON), GitHub Pages, Test auf dem iPad
 
 ## Abnahme v1

@@ -2,7 +2,7 @@ import { h, icon } from './dom.js';
 import { getState, goToStep, nextTurn, setChecked } from './state.js';
 
 // Baut die Ansicht einmal auf; render() aktualisiert danach nur, was sich ändert.
-export function createNavigator(data) {
+export function createNavigator(data, link) {
   const { phases, speeds, allowedSets, checks, rules, steps } = data;
   const stepsOf = (phase) => steps.filter((step) => step.phase === phase.id);
 
@@ -45,13 +45,14 @@ export function createNavigator(data) {
       now);
     return { id: check.id, input, now, row };
   });
+  const ruleTerms = new Set();
   const side = h('aside', { class: 'side' },
     h('section', { class: 'panel' },
       h('h2', { class: 'side-title' }, 'Checkliste für diesen Zug'),
       checkRows.map(({ row }) => row)),
     h('section', { class: 'panel rules' },
       h('h2', { class: 'side-title' }, 'Merksatz'),
-      rules.map((rule) => h('p', {}, h('strong', {}, `${rule.title}: `), rule.text))));
+      rules.map((rule) => h('p', {}, h('strong', {}, link(`${rule.title}: `, ruleTerms)), link(rule.text, ruleTerms)))));
 
   const back = h('button', { class: 'big back', type: 'button', onclick: act(() => goToStep(getState().step - 1)) }, 'Zurück');
   const nextText = h('span');
@@ -65,19 +66,20 @@ export function createNavigator(data) {
     const phase = phases.find((item) => item.id === step.phase);
     const siblings = stepsOf(phase);
     const speed = speeds[step.speed];
+    const seen = new Set();
     const position = siblings.length > 1 ? ` · Schritt ${siblings.indexOf(step) + 1} von ${siblings.length}` : '';
     card.replaceChildren(...[
       h('p', { class: 'label accent' }, `${phase.de} · ${phase.en}${position}`),
       h('h2', { class: 'card-title' }, step.en),
       h('p', { class: 'card-de' }, step.de),
-      h('p', { class: `speed speed-${step.speed}` }, h('strong', {}, speed.title), h('span', {}, speed.text)),
+      h('p', { class: `speed speed-${step.speed}` }, h('strong', {}, link(speed.title, seen)), h('span', {}, link(speed.text, seen))),
       h('h3', { class: 'label' }, 'Was passiert?'),
-      h('p', { class: 'what' }, step.what),
+      h('p', { class: 'what' }, link(step.what, seen)),
       h('h3', { class: 'label' }, 'Was darfst du?'),
       h('ul', { class: 'allowed' }, allowedSets[step.allowed].map(({ ok, text }) =>
         h('li', { class: ok ? 'yes' : 'no' }, icon(ok ? 'check' : 'cross'),
-          h('span', {}, h('span', { class: 'sr-only' }, ok ? 'Erlaubt: ' : 'Nicht erlaubt: '), text)))),
-      step.tip && h('p', { class: 'tip' }, icon('info'), h('span', {}, h('strong', {}, 'Tipp: '), step.tip)),
+          h('span', {}, h('span', { class: 'sr-only' }, ok ? 'Erlaubt: ' : 'Nicht erlaubt: '), link(text, seen))))),
+      step.tip && h('p', { class: 'tip' }, icon('info'), h('span', {}, h('strong', {}, 'Tipp: '), link(step.tip, seen))),
     ].filter(Boolean));
     card.scrollTop = 0;
     if (card.parentElement) card.parentElement.scrollTop = 0; // Hochformat: zurück zur Karte

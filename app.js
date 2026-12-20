@@ -1,5 +1,6 @@
 import { h } from './js/dom.js';
-import { initState } from './js/state.js';
+import { goToStep, initState } from './js/state.js';
+import { createLinker } from './js/terms.js';
 import { createNavigator } from './js/navigator.js';
 import { createGlossar } from './js/glossar.js';
 
@@ -12,14 +13,25 @@ async function loadJson(path) {
 }
 
 try {
-  const data = await loadJson('data/steps.json');
+  const [data, terms] = await Promise.all([loadJson('data/steps.json'), loadJson('data/keywords.json')]);
   initState(data.steps.length);
 
-  const views = { '#/zug': createNavigator(data), '#/glossar': createGlossar() };
+  const link = createLinker(terms);
+  const navigator = createNavigator(data, link);
+  const glossar = createGlossar(terms, data.steps, link);
+
+  // Routen: #/zug, #/zug/<step>, #/glossar, #/glossar/<begriff>
   const show = () => {
-    const view = views[location.hash] ?? views['#/zug'];
-    root.replaceChildren(view.el);
-    view.render();
+    const [, route, id] = location.hash.split('/');
+    const view = route === 'glossar' ? glossar : navigator;
+    if (view === navigator && id) {
+      const index = data.steps.findIndex((step) => step.id === id);
+      if (index >= 0) goToStep(index);
+      // Sonst würde ein Reload den gespeicherten Step wieder überschreiben.
+      history.replaceState(null, '', '#/zug');
+    }
+    if (view.el.parentElement !== root) root.replaceChildren(view.el);
+    view.render(id);
   };
   window.addEventListener('hashchange', show);
   show();
