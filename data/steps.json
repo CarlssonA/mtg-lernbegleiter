@@ -1,0 +1,82 @@
+{
+  "phases": [
+    { "id": "beginning", "short": "Anfang", "de": "Anfangsphase", "en": "Beginning Phase" },
+    { "id": "main1", "short": "Main 1", "de": "Hauptphase 1", "en": "Precombat Main Phase" },
+    { "id": "combat", "short": "Kampf", "de": "Kampfphase", "en": "Combat Phase" },
+    { "id": "main2", "short": "Main 2", "de": "Hauptphase 2", "en": "Postcombat Main Phase" },
+    { "id": "ending", "short": "Ende", "de": "Endphase", "en": "Ending Phase" }
+  ],
+  "speeds": {
+    "none": { "title": "Keine Priority", "text": "Niemand darf hier etwas spielen" },
+    "instant": { "title": "Instant-Speed", "text": "Nur Instants und Fähigkeiten" },
+    "sorcery": { "title": "Sorcery-Speed", "text": "Alles erlaubt, solange der Stack leer ist" }
+  },
+  "allowedSets": {
+    "main": [
+      { "ok": true, "text": "1 Land pro Zug" },
+      { "ok": true, "text": "Kreaturen, Artefakte, Verzauberungen, Planeswalker" },
+      { "ok": true, "text": "Sorceries (Hexereien)" },
+      { "ok": true, "text": "Instants (Spontanzauber) und Fähigkeiten" }
+    ],
+    "instant": [
+      { "ok": true, "text": "Instants (Spontanzauber) und Fähigkeiten" },
+      { "ok": false, "text": "Länder, Kreaturen, Sorceries" }
+    ],
+    "none": [
+      { "ok": false, "text": "Keine Karten oder Fähigkeiten, niemand hat Priority" }
+    ],
+    "attackers": [
+      { "ok": true, "text": "Angreifer wählen und tappen" },
+      { "ok": true, "text": "Danach Instants und Fähigkeiten" },
+      { "ok": false, "text": "Mit Kreaturen angreifen, die erst diesen Zug kamen (ohne Haste)" }
+    ]
+  },
+  "checks": [
+    { "id": "draw", "title": "Karte gezogen", "hint": "Startspieler: nicht im 1. Zug" },
+    { "id": "land", "title": "Land gespielt", "hint": "Höchstens 1 pro Zug" },
+    { "id": "attack", "title": "Angriff überlegt", "hint": "Angreifen ist freiwillig" },
+    { "id": "hand", "title": "Höchstens 7 Handkarten", "hint": "Sonst im Cleanup abwerfen" }
+  ],
+  "rules": [
+    { "title": "Sorcery-Speed", "text": "nur in deiner eigenen Hauptphase und nur, wenn der Stack leer ist." },
+    { "title": "Instant-Speed", "text": "immer, wenn du Priority hast, auch im Zug des Gegners." }
+  ],
+  "steps": [
+    { "id": "untap", "phase": "beginning", "en": "Untap", "de": "Enttappsegment", "speed": "none", "allowed": "none",
+      "what": "Enttappe alle deine getappten Karten.",
+      "tip": "Passiert automatisch: einfach alle Karten wieder gerade drehen.", "checks": [] },
+    { "id": "upkeep", "phase": "beginning", "en": "Upkeep", "de": "Versorgungssegment", "speed": "instant", "allowed": "instant",
+      "what": "Effekte mit „zu Beginn deines Versorgungssegments“ lösen aus.",
+      "tip": "Kurzer Blick aufs Board: Hat eine deiner Karten so einen Effekt?", "checks": [] },
+    { "id": "draw", "phase": "beginning", "en": "Draw", "de": "Ziehsegment", "speed": "instant", "allowed": "instant",
+      "what": "Ziehe eine Karte. Wer das Spiel beginnt, zieht im ersten Zug nicht.",
+      "tip": "Erst ziehen, dann planen.", "checks": ["draw"] },
+    { "id": "main1", "phase": "main1", "en": "Main Phase 1", "de": "Hauptphase vor dem Kampf", "speed": "sorcery", "allowed": "main",
+      "what": "Hier baust du dein Board auf: Länder legen, Kreaturen und andere Karten spielen.",
+      "tip": "Kreaturen, die du jetzt spielst, dürfen in diesem Zug nicht angreifen, außer sie haben Haste.", "checks": ["land"] },
+    { "id": "begin_combat", "phase": "combat", "en": "Beginning of Combat", "de": "Beginn des Kampfes", "speed": "instant", "allowed": "instant",
+      "what": "Der Kampf beginnt. Letzte Gelegenheit, Kreaturen vor dem Angriff zu tappen.",
+      "tip": null, "checks": [] },
+    { "id": "attackers", "phase": "combat", "en": "Declare Attackers", "de": "Angreifer deklarieren", "speed": "instant", "allowed": "attackers",
+      "what": "Wähle, welche Kreaturen angreifen und wen: den Gegner oder einen Planeswalker.",
+      "tip": "Kreaturen mit Vigilance werden beim Angreifen nicht getappt.", "checks": ["attack"] },
+    { "id": "blockers", "phase": "combat", "en": "Declare Blockers", "de": "Blocker deklarieren", "speed": "instant", "allowed": "instant",
+      "what": "Der Gegner entscheidet, welche seiner ungetappten Kreaturen blocken.",
+      "tip": "Eine Kreatur blockt nur einen Angreifer, aber mehrere dürfen denselben blocken.", "checks": [] },
+    { "id": "damage", "phase": "combat", "en": "Combat Damage", "de": "Kampfschaden", "speed": "instant", "allowed": "instant",
+      "what": "Alle Kreaturen im Kampf verursachen gleichzeitig Schaden in Höhe ihrer Stärke.",
+      "tip": "First Strike und Double Strike sorgen für einen zusätzlichen, früheren Schadensschritt.", "checks": [] },
+    { "id": "end_combat", "phase": "combat", "en": "End of Combat", "de": "Ende des Kampfes", "speed": "instant", "allowed": "instant",
+      "what": "Der Kampf ist vorbei. Effekte „bis zum Ende des Kampfes“ enden.",
+      "tip": null, "checks": [] },
+    { "id": "main2", "phase": "main2", "en": "Main Phase 2", "de": "Hauptphase nach dem Kampf", "speed": "sorcery", "allowed": "main",
+      "what": "Wie Hauptphase 1. Gut für Karten, die du vor dem Kampf noch nicht zeigen wolltest.",
+      "tip": "Noch kein Land gespielt? Jetzt ist die letzte Chance in diesem Zug.", "checks": ["land"] },
+    { "id": "end_step", "phase": "ending", "en": "End Step", "de": "Endsegment", "speed": "instant", "allowed": "instant",
+      "what": "Effekte mit „zu Beginn des Endsegments“ lösen aus.",
+      "tip": "Ein beliebter Moment für den Gegner, Instants zu spielen.", "checks": [] },
+    { "id": "cleanup", "phase": "ending", "en": "Cleanup", "de": "Aufräumsegment", "speed": "none", "allowed": "none",
+      "what": "Wirf auf 7 Handkarten ab. Schaden an Kreaturen verschwindet, Effekte „bis zum Ende des Zuges“ enden.",
+      "tip": null, "checks": ["hand"] }
+  ]
+}

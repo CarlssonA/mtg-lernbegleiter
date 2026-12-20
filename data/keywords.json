@@ -1,0 +1,17 @@
+[
+  { "id": "deathtouch", "en": "Deathtouch", "de": "Todesberührung", "tag": "Kampf", "step": "damage", "text": "Schon 1 Schaden von dieser Kreatur reicht, um eine andere Kreatur zu zerstören.", "note": null },
+  { "id": "defender", "en": "Defender", "de": "Verteidiger", "tag": "Kampf", "step": "attackers", "text": "Diese Kreatur kann nicht angreifen. Blocken darf sie ganz normal.", "note": null },
+  { "id": "double-strike", "en": "Double Strike", "de": "Doppelschlag", "tag": "Kampf", "step": "damage", "text": "Verursacht Kampfschaden zweimal: zuerst mit den First-Strike-Kreaturen, dann noch einmal normal.", "note": null },
+  { "id": "first-strike", "en": "First Strike", "de": "Erstschlag", "tag": "Kampf", "step": "damage", "text": "Verursacht Kampfschaden vor Kreaturen ohne First Strike.", "note": "Stirbt die gegnerische Kreatur dabei schon, kann sie keinen Schaden mehr zurückgeben." },
+  { "id": "flash", "en": "Flash", "de": "Aufblitzen", "tag": "Timing", "step": null, "text": "Du darfst die Karte jederzeit spielen, wenn du auch einen Instant spielen könntest.", "note": null },
+  { "id": "flying", "en": "Flying", "de": "Flugfähigkeit", "tag": "Kampf", "step": "blockers", "text": "Kann nur von Kreaturen mit Flying oder Reach geblockt werden.", "note": "Fliegende Kreaturen dürfen selbst auch Kreaturen ohne Flying blocken." },
+  { "id": "haste", "en": "Haste", "de": "Eile", "tag": "Kampf", "step": "attackers", "text": "Kann sofort angreifen und Tap-Fähigkeiten nutzen, auch in dem Zug, in dem sie ins Spiel kommt.", "note": "Ohne Haste hat eine neue Kreatur Summoning Sickness (Einsatzschwäche): Sie darf erst angreifen oder getappt werden, wenn sie seit Beginn deines Zuges unter deiner Kontrolle ist." },
+  { "id": "hexproof", "en": "Hexproof", "de": "Fluchsicher", "tag": "Schutz", "step": null, "text": "Gegner können die Karte nicht als Ziel ihrer Zauber oder Fähigkeiten wählen.", "note": "Du selbst darfst sie weiterhin als Ziel wählen." },
+  { "id": "indestructible", "en": "Indestructible", "de": "Unzerstörbar", "tag": "Schutz", "step": "damage", "text": "Wird weder durch tödlichen Schaden noch durch „Zerstöre“-Effekte zerstört.", "note": "Exil oder Widerstandskraft 0 funktioniert trotzdem." },
+  { "id": "lifelink", "en": "Lifelink", "de": "Lebensverknüpfung", "tag": "Kampf", "step": "damage", "text": "Für jeden Schaden, den die Kreatur verursacht, erhältst du genauso viele Lebenspunkte.", "note": null },
+  { "id": "menace", "en": "Menace", "de": "Bedrohlich", "tag": "Kampf", "step": "blockers", "text": "Kann nur von zwei oder mehr Kreaturen gleichzeitig geblockt werden.", "note": null },
+  { "id": "reach", "en": "Reach", "de": "Reichweite", "tag": "Kampf", "step": "blockers", "text": "Kann Kreaturen mit Flying blocken.", "note": null },
+  { "id": "trample", "en": "Trample", "de": "Trampelschaden", "tag": "Kampf", "step": "damage", "text": "Schaden über den tödlichen Schaden für die Blocker hinaus darf dem Gegner zugefügt werden.", "note": null },
+  { "id": "vigilance", "en": "Vigilance", "de": "Wachsamkeit", "tag": "Kampf", "step": "attackers", "text": "Wird beim Angreifen nicht getappt und kann im Zug des Gegners noch blocken.", "note": null },
+  { "id": "ward", "en": "Ward", "de": "Abwehr", "tag": "Schutz", "step": null, "text": "Wählt ein Gegner die Karte als Ziel, wird sein Zauber oder seine Fähigkeit neutralisiert, außer er zahlt die Ward-Kosten.", "note": null }
+]
