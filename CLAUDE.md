@@ -19,6 +19,13 @@ Primär Querformat (Referenz 1180×820), Start vom Homescreen, Hosting auf GitHu
 
 Dann http://localhost:8000 öffnen. Direkt per Doppelklick geht es nicht (ES-Module und fetch brauchen HTTP).
 
+## Offline-Betrieb (PWA)
+- `sw.js` speichert alle App-Dateien und liefert sie immer zuerst aus dem Cache.
+- **Vor jedem Deploy `VERSION` in `sw.js` hochzählen**, sonst behalten installierte iPads die alte Version.
+  Neue Dateien zusätzlich in `FILES` eintragen. Updates erscheinen beim übernächsten Start: einer lädt, der nächste zeigt sie.
+- Auf `localhost` ist der Service Worker aus. Zum Testen http://127.0.0.1:8000 in Chrome oder Edge öffnen
+  (der eingebaute Browser der Claude-App blockiert Service Worker).
+
 ## Regeln
 - Inhalte nur in `data/*.json`, nie im JS hart codieren.
 - Farben nur über die CSS-Variablen oben in `styles.css`. Textkontrast mindestens 4.5:1.
@@ -56,8 +63,8 @@ Nicht in v1: Modus „Zug des Gegners“, mehr Keywords, Lebenspunkte-Zähler.
 ## Stand
 - [x] Session 1: Grundgerüst, JSON, Navigator, Checkliste, localStorage, Theme
 - [x] Session 2a: Glossar mit Keywords und Grundbegriffen, Begriffe in allen Texten verlinkt
-- [ ] Session 2b: PWA (Manifest mit Icons 192/512, apple-touch-icon 180,
-      Service Worker für App-Shell + JSON), GitHub Pages, Test auf dem iPad
+- [x] Session 2b: PWA (Manifest, Icons, Service Worker)
+- [ ] Session 2c: GitHub Pages, Test auf dem iPad
 
 ## Abnahme v1
 - Kompletter Zug durchklickbar, Zurück und Sprung über die Liste funktionieren

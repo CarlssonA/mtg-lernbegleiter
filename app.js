@@ -39,3 +39,8 @@ try {
   console.error(error);
   root.replaceChildren(h('p', { class: 'notice' }, 'Die Inhalte konnten nicht geladen werden. Bitte lade die Seite neu.'));
 }
+
+// Offline-Betrieb. Auf localhost aus, damit Änderungen beim Entwickeln sofort sichtbar sind.
+if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+  navigator.serviceWorker.register('sw.js').catch((error) => console.error('Service Worker:', error));
+}

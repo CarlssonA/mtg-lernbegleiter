@@ -22,6 +22,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
+html { background: var(--bg); overscroll-behavior: none; }
 body {
   background: var(--bg);
   color: var(--text);

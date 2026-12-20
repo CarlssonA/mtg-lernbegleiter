@@ -1,0 +1,17 @@
+{
+  "name": "MTG Lernbegleiter",
+  "short_name": "Lernbegleiter",
+  "description": "Schritt für Schritt durch einen Zug in Magic: The Gathering",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#333945",
+  "theme_color": "#333945",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
